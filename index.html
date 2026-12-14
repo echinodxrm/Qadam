@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qadam</title>
+<meta name="claude:search" content="Приложение для школьников: Караганда как пилотный город и базовый каталог ещё 29 городов Казахстана. Пять вопросов, подборка кружков, секций и колледжей с процентом совпадения и причинами, кнопки WhatsApp и звонка с готовым сообщением, трекер шагов и счётчик метрики для тестов. Яркий светлый интерфейс с фото городов и 3D-эмодзи, на русском и казахском.">
+<meta name="theme-color" content="#F4F1FF">
+<meta name="description" content="Кружки, секции и колледжи рядом с домом. Подбор под школьника и первый шаг в один тап.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  html, body { margin: 0; background: #F4F1FF; color: #17132E; font-family: system-ui, -apple-system, Roboto, sans-serif; }
+  .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+  .boot svg { width: 64px; height: 64px; }
+  .boot b { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+  .boot span { max-width: 260px; color: #6B6785; font-size: 15px; }
+  .boot-problem { max-width: 300px; margin: 12px 0 0; color: #17132E; font-size: 14px; line-height: 1.4; }
+  .boot-retry { padding: 12px 20px; border: 0; border-radius: 14px; background: #6C3CFF; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+</style>
+<link rel="preload" href="css/app.css" as="style" id="app-css">
+<noscript><link rel="stylesheet" href="css/app.css"></noscript>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="boot">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6C3CFF"/><path d="M8 23h5.5v-5.5H19V12h5.5" fill="none" stroke="#FFD23F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>qadam</b>
+    <span>Кружки, секции и колледжи рядом с домом</span>
+  </div>
+</main>
+<div id="layer"></div>
+<div id="fx"></div>
+<div id="toast" aria-live="polite"></div>
+<script>
+  (function () {
+    function showProblem(text) {
+      var boot = document.querySelector('.boot');
+      if (!boot || boot.querySelector('.boot-problem')) return;
+      boot.insertAdjacentHTML('beforeend', '<p class="boot-problem">' + text + '</p><button class="boot-retry" type="button">Обновить · Жаңарту</button>');
+      boot.querySelector('.boot-retry').addEventListener('click', function () { location.reload(); });
+    }
+    window.addEventListener('error', function (event) {
+      if (event.target && event.target.tagName === 'SCRIPT') showProblem('Не загрузился файл app.js. Проверь, что он лежит рядом с index.html.');
+    }, true);
+    setTimeout(function () {
+      showProblem('Загрузка идёт дольше обычного. Проверь интернет и обнови страницу.<br>Жүктеу ұзаққа созылды. Интернетті тексеріп, бетті жаңарт.');
+    }, 12000);
+  })();
+</script>
+</body>
+</html>
